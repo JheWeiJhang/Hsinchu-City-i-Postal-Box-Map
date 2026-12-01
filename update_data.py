@@ -4,7 +4,7 @@
 import csv, io, json, re, sys, datetime, urllib.request
 
 # ★ 請到 https://data.gov.tw/dataset/52779 複製「資料資源下載網址」(JSON 或 CSV) 貼在這裡
-SOURCE_URL = "請貼上資料集下載網址"
+SOURCE_URL = "https://quality.data.gov.tw/dq_download_json.php?nid=52779&md5_url=fb1f60aa1ebe91e977a7e0e02fe89571"
 
 OVERRIDES_FILE = "overrides.json"   # 選用：手動修正，格式 {"據點名稱": {"lat":..,"lng":..}}
 MIN_EXPECTED = 20                   # 少於這個數量視為異常，不覆蓋舊資料
