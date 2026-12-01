@@ -1,2 +1,9 @@
 
-{}
+{
+  "香山區指澤宮ｉ郵箱": {
+    "lat": 24.804930,
+    "lng": 120.922401,
+    "approx": true,
+    "coordinate_source": "temple"
+  }
+}
