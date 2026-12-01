@@ -3,7 +3,8 @@ name: 更新 i郵箱資料
 
 on:
   schedule:
-    - cron: "0 19 * * 0"   # 每週一凌晨 03:00（台灣時間）
+    # 每週一 03:00（台灣時間）
+    - cron: "0 19 * * 0"
 
   workflow_dispatch:
 
@@ -13,32 +14,35 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
-      # 1. 取得 Repository
+
+      # 1. Checkout
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. 安裝 Python
+      # 2. Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       # 3. 更新政府資料
-      - name: 下載並更新 data.json
+      - name: 更新政府 i郵箱資料
         run: python update_data.py
 
-      # 4. 補齊缺少的座標
-      - name: 補齊缺少的經緯度
+      # 4. Geocoding
+      - name: 執行座標定位
         run: python geocode.py
 
-      # 5. 檢查 JSON 格式
+      # 5. JSON 格式檢查
       - name: 檢查 JSON 格式
-        run: python -m json.tool data.json > /dev/null
+        run: |
+          python -m json.tool data.json > /dev/null
+          python -m json.tool overrides.json > /dev/null
 
-      # 6. 檢查座標完整性
+      # 6. 座標完整性檢查
       - name: 檢查座標完整性
         run: |
           python - <<'PY'
@@ -54,6 +58,7 @@ jobs:
           invalid = []
 
           for item in items:
+
               lat = item.get("lat")
               lng = item.get("lng")
 
@@ -71,27 +76,35 @@ jobs:
               if not (21 <= lat <= 26 and 118 <= lng <= 123):
                   invalid.append(item)
 
-          print(f"總筆數：{len(items)}")
-          print(f"缺少座標：{len(missing)}")
-          print(f"座標異常：{len(invalid)}")
+          print("總筆數：", len(items))
+          print("缺少座標：", len(missing))
+          print("異常座標：", len(invalid))
 
           for item in missing:
-              print("MISSING:", item["name"], item["address"])
+              print(
+                  "MISSING:",
+                  item.get("name"),
+                  item.get("address")
+              )
 
           for item in invalid:
-              print("INVALID:", item["name"], item["address"])
+              print(
+                  "INVALID:",
+                  item.get("name"),
+                  item.get("address")
+              )
 
           if not items:
-              sys.exit("資料為空，停止更新！")
+              sys.exit("資料為空")
 
           if missing or invalid:
-              sys.exit("座標檢查失敗，停止 Commit！")
+              sys.exit("座標完整性檢查失敗，停止 Commit")
 
-          print("所有資料座標檢查通過！")
+          print("所有座標檢查通過！")
           PY
 
-      # 7. 有變動才 Commit
-      - name: 有變動才 commit
+      # 7. Commit
+      - name: 有變動才 Commit
         run: |
           if [ -n "$(git status --porcelain data.json)" ]; then
 
@@ -100,10 +113,10 @@ jobs:
 
             git add data.json
 
-            git commit -m "自動更新 i郵箱資料 $(date +%F)"
+            git commit -m "Update Hsinchu iPostal Box data $(date +%F)"
 
             git push
 
           else
-            echo "沒有變動"
+            echo "data.json 沒有變動"
           fi
