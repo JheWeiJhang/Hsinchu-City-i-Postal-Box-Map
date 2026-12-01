@@ -22,3 +22,6 @@ python -m http.server 8000
 ## 發布到 GitHub Pages
 Repo → Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `main` / `(root)`。
 網址會是 `https://<帳號>.github.io/<repo 名稱>/`，把這個網址放進 repo 的 About → Website，點進 repo 就能一鍵到地圖。
+
+## 使用github觀察此網站的結果
+https://jheweijhang.github.io/Hsinchu-City-i-Postal-Box-Map/
