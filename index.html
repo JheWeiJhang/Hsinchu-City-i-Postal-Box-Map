@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹市 i郵箱地圖</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --green:#0b6b3a; --green-dark:#08502b; --orange:#e8731a;
+    --bg:#f4f6f2; --panel:#ffffff; --text:#1d2a22; --muted:#5d6b62; --line:#dde3dc;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--text);background:var(--bg);display:flex;flex-direction:column}
+  header{background:var(--green);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+  header h1{font-size:1.15rem;margin:0}
+  header small{opacity:.85}
+  main{flex:1;min-height:0;display:flex}
+  aside{width:340px;max-width:40%;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .tools{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+  .tools input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .count{font-size:.8rem;color:var(--muted)}
+  #list{overflow:auto;flex:1;margin:0;padding:0;list-style:none}
+  #list li{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  #list li:hover,#list li:focus-visible{background:#eef4ee;outline:none}
+  #list li.active{background:#e3f0e6;border-left:4px solid var(--orange);padding-left:10px}
+  #list .names{font-weight:600}
+  #list .addr{font-size:.85rem;color:var(--muted);margin-top:2px}
+  #list .tag{font-size:.75rem;color:var(--green);margin-right:6px}
+  #map{flex:1;min-width:0}
+  .pop b{display:block;margin-bottom:2px}
+  .pop a{color:var(--green);font-weight:600}
+  .pop ul{margin:4px 0 6px;padding-left:18px}
+  .notice{background:#fff4e5;color:#7a4300;padding:8px 14px;font-size:.85rem;display:none}
+  .pin{background:var(--green);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pin.approx{background:var(--orange)}
+  .pin.on{outline:3px solid var(--orange)}
+  @media (max-width:720px){
+    main{flex-direction:column-reverse}
+    aside{width:100%;max-width:none;height:42%;border-right:0;border-top:1px solid var(--line)}
+    #map{height:58%;flex:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>新竹市 i郵箱地圖</h1>
+  <small id="meta"></small>
+</header>
+<div class="notice" id="notice"></div>
+<main>
+  <aside>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜尋名稱或地址，例如：武昌街" aria-label="搜尋 i郵箱">
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+  <div id="map" role="application" aria-label="i郵箱地圖"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(async function () {
+  const DISTRICTS = ["全部", "東區", "北區", "香山區"];
+  let state = { district: "全部", q: "" };
+
+  const map = L.map("map").setView([24.805, 120.97], 12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+
+  let doc;
+  try {
+    doc = await (await fetch("data.json")).json();
+  } catch (e) {
+    showNotice("讀不到 data.json。若是直接用檔案開啟，請改用 GitHub Pages 或本機伺服器（python -m http.server）。");
+    return;
+  }
+  document.getElementById("meta").textContent =
+    `資料更新：${doc.updated}｜來源：${doc.source}｜全部 24 小時`;
+
+  // 同一個地址（例如郵務大樓 A/B/C）合併成一個點
+  const groups = new Map();
+  for (const it of doc.items) {
+    const key = it.district + it.address;
+    if (!groups.has(key)) groups.set(key, { district: it.district, address: it.address, names: [], lat: it.lat, lng: it.lng, approx: it.approx });
+    groups.get(key).names.push(it.name);
+  }
+  const all = [...groups.values()];
+  const missing = all.filter(g => g.lat == null).length;
+  if (missing) showNotice(`有 ${missing} 個據點還沒有座標，只會出現在清單中。請先執行 geocode.py。`);
+
+  function fullAddr(g) { return `新竹市${g.district}${g.address}`; }
+  function gmapsUrl(g) {
+    return g.lat != null
+      ? `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddr(g))}`;
+  }
+  function showNotice(t) { const n = document.getElementById("notice"); n.textContent = t; n.style.display = "block"; }
+  function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  const markers = new Map();
+  for (const g of all) {
+    if (g.lat == null) continue;
+    const icon = L.divIcon({ className: "", html: `<div class="pin${g.approx ? " approx" : ""}" style="width:22px;height:22px"></div>`, iconSize: [22, 22], iconAnchor: [11, 22], popupAnchor: [0, -22] });
+    const m = L.marker([g.lat, g.lng], { icon, title: g.names.join("、") });
+    m.bindPopup(`<div class="pop"><b>${esc(fullAddr(g))}</b><ul>${g.names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` +
+      (g.approx ? `<div style="color:#7a4300;font-size:.8rem">位置為路段近似值</div>` : "") +
+      `<a href="${gmapsUrl(g)}" target="_blank" rel="noopener">用 Google 地圖開啟／導航</a></div>`);
+    m.on("click", () => setActive(g));
+    markers.set(g, m);
+  }
+
+  const listEl = document.getElementById("list");
+  function setActive(g) {
+    listEl.querySelectorAll("li").forEach(li => li.classList.toggle("active", li._g === g));
+    const li = [...listEl.children].find(l => l._g === g);
+    if (li) li.scrollIntoView({ block: "nearest" });
+  }
+  function focusOn(g) {
+    const m = markers.get(g);
+    if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 16)); m.openPopup(); }
+    setActive(g);
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const shown = all.filter(g =>
+      (state.district === "全部" || g.district === state.district) &&
+      (!q || (g.names.join(" ") + g.address + g.district).toLowerCase().includes(q)));
+    layer.clearLayers(); listEl.innerHTML = "";
+    const pts = [];
+    for (const g of shown) {
+      const m = markers.get(g);
+      if (m) { layer.addLayer(m); pts.push(m.getLatLng()); }
+      const li = document.createElement("li");
+      li.tabIndex = 0; li._g = g;
+      li.innerHTML = `<div class="names">${g.names.map(esc).join("、")}</div><div class="addr"><span class="tag">${g.district}</span>${esc(g.address)}</div>`;
+      li.addEventListener("click", () => focusOn(g));
+      li.addEventListener("keydown", e => { if (e.key === "Enter") focusOn(g); });
+      listEl.appendChild(li);
+    }
+    const n = shown.reduce((s, g) => s + g.names.length, 0);
+    document.getElementById("count").textContent = `${n} 台 i郵箱，${shown.length} 個地點`;
+    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 16 });
+  }
+
+  const chips = document.getElementById("chips");
+  for (const d of DISTRICTS) {
+    const b = document.createElement("button");
+    b.textContent = d; b.setAttribute("aria-pressed", d === state.district);
+    b.onclick = () => { state.district = d; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); };
+    chips.appendChild(b);
+  }
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

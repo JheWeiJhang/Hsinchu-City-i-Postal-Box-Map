@@ -1,0 +1,347 @@
+{
+ "updated": "2026-01-28",
+ "source": "中華郵政官方據點資料",
+ "items": [
+  {
+   "district": "北區",
+   "name": "新竹光華街郵局",
+   "address": "光華北街87號",
+   "lat": 24.8170957,
+   "lng": 120.9714325,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹圓周綠",
+   "address": "榮濱路19巷25、27號",
+   "lat": 24.8428497,
+   "lng": 120.9310454,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹康福宮",
+   "address": "東大路三段357巷6號對面",
+   "lat": 24.8403936,
+   "lng": 120.9372907,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹湳雅街舊社福德祠",
+   "address": "湳雅街311巷2號",
+   "lat": 24.8195982,
+   "lng": 120.9730776,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹湳中街南中宮",
+   "address": "湳中街40巷40號",
+   "lat": 24.820735,
+   "lng": 120.9655638,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹郵務大樓 (A)",
+   "address": "武昌街81號",
+   "lat": 24.8110662,
+   "lng": 120.9703785,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹郵務大樓",
+   "address": "武昌街81號",
+   "lat": 24.8110662,
+   "lng": 120.9703785,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹東大福德宮",
+   "address": "東大路二段217巷56弄3號",
+   "lat": 24.8156631,
+   "lng": 120.9643254,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹南寮郵局",
+   "address": "西濱路一段480號",
+   "lat": 24.84062,
+   "lng": 120.9326612,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹郵務大樓 (B)",
+   "address": "武昌街81號",
+   "lat": 24.8110662,
+   "lng": 120.9703785,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹郵務大樓 (C)",
+   "address": "武昌街81號",
+   "lat": 24.8110662,
+   "lng": 120.9703785,
+   "approx": true
+  },
+  {
+   "district": "北區",
+   "name": "新竹英明街郵局",
+   "address": "英明街10號",
+   "lat": 24.8061643,
+   "lng": 120.9665219,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹龍山西路郵局",
+   "address": "龍山西路99號",
+   "lat": 24.7911213,
+   "lng": 121.0091953,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "智邦新竹總部",
+   "address": "研新三路1號",
+   "lat": 24.7780217,
+   "lng": 120.9887488,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹雲智匯商業大樓",
+   "address": "慈雲路118號",
+   "lat": 24.7973355,
+   "lng": 121.0133057,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹武昌街郵局",
+   "address": "北大路95號",
+   "lat": 24.8115332,
+   "lng": 120.9709402,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹東門郵局",
+   "address": "東門街51號",
+   "lat": 24.8041563,
+   "lng": 120.9680465,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹科學園郵局",
+   "address": "科學園區工業東二路2-1號",
+   "lat": 24.778863,
+   "lng": 121.0050829,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹環球晶中德分公司",
+   "address": "研新一路2號",
+   "lat": 24.7752684,
+   "lng": 120.9897179,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹花園福地",
+   "address": "花園街75號",
+   "lat": 24.8036158,
+   "lng": 120.9776501,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹關東橋郵局",
+   "address": "光復路一段313號",
+   "lat": 24.7813784,
+   "lng": 121.019488,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹民生路郵局",
+   "address": "民生路243號",
+   "lat": 24.8117406,
+   "lng": 120.9757966,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹東園郵局",
+   "address": "忠孝路434巷3號",
+   "lat": 24.8042741,
+   "lng": 120.9845771,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "清華大學郵局",
+   "address": "光復路二段101號",
+   "lat": 24.8014849,
+   "lng": 120.9864007,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹科園社區發展協會",
+   "address": "民享一街112-1號",
+   "lat": 24.7835654,
+   "lng": 121.0090635,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹高峰路普天宮",
+   "address": "高峰路306巷66號",
+   "lat": 24.7844789,
+   "lng": 120.9785925,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹春福大地",
+   "address": "明湖路1050巷188號",
+   "lat": 24.7808337,
+   "lng": 120.9669641,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹東山里集會所",
+   "address": "食品路155巷27號",
+   "lat": 24.80061,
+   "lng": 120.9822353,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹姜寮福德宮",
+   "address": "經國路一段398-1號",
+   "lat": 24.8146906,
+   "lng": 120.9771999,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹建華高峰福德祠",
+   "address": "寶山路138號",
+   "lat": 24.7881994,
+   "lng": 120.9824615,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹武昌街郵局 (B)",
+   "address": "北大路95號",
+   "lat": 24.8115332,
+   "lng": 120.9709402,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹建中郵局",
+   "address": "建中一路8號",
+   "lat": 24.8008708,
+   "lng": 120.9934583,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹南大路郵局",
+   "address": "南大路621號",
+   "lat": 24.7984035,
+   "lng": 120.9709915,
+   "approx": true
+  },
+  {
+   "district": "東區",
+   "name": "新竹武昌街郵局 (C)",
+   "address": "北大路95號",
+   "lat": 24.8115332,
+   "lng": 120.9709402,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "新竹牛埔郵局",
+   "address": "牛埔南路42號",
+   "lat": 24.7963192,
+   "lng": 120.9393178,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "中華大學郵局",
+   "address": "五福路二段707號"
+  },
+  {
+   "district": "香山區",
+   "name": "新竹內湖路郵局",
+   "address": "內湖路68號",
+   "lat": 24.7434639,
+   "lng": 120.9059556,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "香山區指澤宮",
+   "address": "延平路二段681號",
+   "lat": 24.8058358,
+   "lng": 120.9220898,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "香山區靈安宮",
+   "address": "樹下街95號",
+   "lat": 24.8033814,
+   "lng": 120.9317939,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "香山港南集會所",
+   "address": "海埔路186號",
+   "lat": 24.8185692,
+   "lng": 120.9258744,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "新竹香山牧靈中心",
+   "address": "中華路五段722號",
+   "lat": 24.7875281,
+   "lng": 120.9274453,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "新竹景觀科技園區",
+   "address": "景觀大道255號",
+   "lat": 24.7992762,
+   "lng": 120.9498843,
+   "approx": true
+  },
+  {
+   "district": "香山區",
+   "name": "新竹三姓橋郵局",
+   "address": "中華路五段53號",
+   "lat": 24.7875281,
+   "lng": 120.9274453,
+   "approx": true
+  }
+ ]
+}
